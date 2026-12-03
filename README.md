@@ -57,13 +57,18 @@
 
 ```
 ID_check/
-├── id_check.c      # 主程式
+├── src/
+│   └── id_check.c      # 主程式
+├── .gitignore
 └── README.md
 ```
 
 ## 編譯與執行
 
 ```bash
-gcc -o id_check id_check.c
-./id_check
+mkdir -p build
+gcc -o build/id_check src/id_check.c
+./build/id_check
 ```
+
+程式會讀到 EOF 才結束：手動輸入時，最後在新的一行按 `Ctrl+D`（Windows 按 `Ctrl+Z` 再按 Enter）。也可以把輸入存成檔案，用 `./build/id_check < input.txt` 執行。
